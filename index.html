@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organizador gráfico | Tecnología Educativa y evolución de la Web</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--cyan:#06b6d4;--violet:#7c3aed;--green:#059669;--orange:#ea580c;--ink:#243047;--muted:#64748b;--paper:#f4f7fb;--line:#dbe4f0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(125deg,#14213d,#243b70 55%,#2563eb);color:white;padding:48px 22px 42px;text-align:center}
+header .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:#bae6fd}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:14px auto;max-width:1000px}
+header p{max-width:850px;margin:14px auto 0;color:#e0eaff;font-size:1.05rem}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 60px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:25px}
+.pill{border:1px solid #ffffff55;border-radius:999px;padding:7px 13px;font-size:.82rem;background:#ffffff13}
+section{margin:26px 0}
+.section-title{display:flex;align-items:center;gap:12px;margin:0 0 15px;color:var(--navy);font-size:1.55rem}
+.num{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--navy);color:white;font-size:1rem;flex:none}
+.lead{color:var(--muted);margin:-5px 0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #1725540a}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare h3{margin:0 0 8px}.classic{border-top:5px solid #94a3b8}.now{border-top:5px solid var(--blue)}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:#eff6ff;color:#1d4ed8;margin-bottom:9px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.callout{background:#eff6ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:10px;margin-top:15px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.time{position:relative;padding-top:18px}
+.time:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.time .date{font-weight:900;color:var(--blue);font-size:.85rem;text-transform:uppercase}
+.time h3{font-size:1rem;margin:6px 0}.time p{font-size:.9rem;color:var(--muted);margin:0}
+.webgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.webcard{padding:0;overflow:hidden}
+.webhead{padding:17px 18px;color:white}
+.webhead h3{font-size:1.35rem;margin:0}.webhead p{margin:3px 0 0;opacity:.9;font-size:.86rem}
+.w1{background:#475569}.w2{background:#0891b2}.w3{background:#6d28d9}
+.webbody{padding:17px 18px}.webbody h4{margin:13px 0 4px;font-size:.88rem;color:var(--navy)}
+.webbody p{font-size:.9rem;margin:0;color:#475569}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.flow span{padding:9px 14px;border-radius:12px;background:white;border:1px solid var(--line);font-weight:800;font-size:.9rem}
+.arrow{font-size:1.4rem;color:var(--blue);font-weight:900}
+.matrix{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;font-size:.9rem}
+.matrix th{background:var(--navy);color:white;text-align:left;padding:12px}
+.matrix td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.matrix tr:last-child td{border:0}
+.pedagogy{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ped{border-top:5px solid var(--cyan)}.ped:nth-child(2){border-color:var(--green)}.ped:nth-child(3){border-color:var(--orange)}
+.ped h3{margin:0 0 7px}.ped .symbol{font-size:1.8rem}
+.example{background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.88rem}
+.procon{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.procon h3{margin:0 0 8px}.pros{border-left:5px solid var(--green)}.cons{border-left:5px solid var(--orange)}
+.question{background:linear-gradient(120deg,#172554,#312e81);color:white;border-radius:18px;padding:24px}
+.question h2{margin:0 0 8px}.question p{color:#e0e7ff;margin:0}
+.refs{font-size:.88rem}.refs li{margin-bottom:10px;overflow-wrap:anywhere}
+.refs a{color:#1d4ed8}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px}
+@media(max-width:850px){.timeline{grid-template-columns:repeat(2,1fr)}.webgrid,.pedagogy{grid-template-columns:1fr}.compare,.procon{grid-template-columns:1fr}}
+@media(max-width:520px){.timeline{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.card{padding:16px}.matrix{font-size:.8rem}.matrix th,.matrix td{padding:8px}}
+@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{padding:25px}.wrap{max-width:none}.webcard,.time{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Organizador gráfico digital · 2020–2026</div>
+ <h1>Tecnología Educativa:<br>de los medios impresos a la Web 3.0</h1>
+ <p>Un recorrido visual por los cambios en la concepción de la tecnología, la evolución de la Web y sus posibilidades para enseñar y aprender de forma crítica, inclusiva y ética.</p>
+ <div class="pills"><span class="pill">📚 Conceptos</span><span class="pill">🕰️ Evolución histórica</span><span class="pill">🌐 Web 1.0 → 3.0</span><span class="pill">🤖 IA · DUA · Ética digital</span></div>
+</header>
+<main class="wrap">
+<section>
+ <h2 class="section-title"><span class="num">01</span> ¿Qué entendemos por Tecnología Educativa?</h2>
+ <p class="lead">Contraste epistemológico: cambia la mirada desde la tecnología como recurso que transmite contenidos hacia un campo que analiza, diseña y evalúa experiencias de aprendizaje.</p>
+ <div class="compare">
+  <article class="card classic">
+   <span class="tag">Visión clásica · instrumental</span>
+   <h3>La tecnología como medio</h3>
+   <p>Se asocia principalmente con el uso planificado de medios y recursos técnicos para presentar información, apoyar la explicación docente y facilitar la instrucción.</p>
+   <ul><li>Énfasis en equipos, materiales y transmisión de contenidos.</li><li>Docente como expositor y estudiante como receptor, en modelos más tradicionales.</li><li>Ejemplos: libros, láminas, radio, televisión educativa y proyector.</li></ul>
+  </article>
+  <article class="card now">
+   <span class="tag">Visión contemporánea · sistémica y crítica</span>
+   <h3>La tecnología como práctica educativa</h3>
+   <p>Es un campo que integra conocimientos, procesos, recursos y decisiones éticas para diseñar, implementar y evaluar experiencias que favorezcan el aprendizaje.</p>
+   <ul><li>Énfasis en objetivos, contexto, participación y evidencias de aprendizaje.</li><li>Docente diseñador y mediador; estudiante activo y creador.</li><li>Ejemplos: aula virtual, simuladores, recursos accesibles, analítica e IA con supervisión humana.</li></ul>
+  </article>
+ </div>
+ <div class="callout"><strong>Idea clave:</strong> la innovación no consiste en usar más dispositivos, sino en elegir la tecnología adecuada para una necesidad pedagógica concreta. La herramienta debe estar al servicio del aprendizaje, la equidad y el bienestar (UNESCO, 2023).</div>
+</section>
+
+<section>
+ <h2 class="section-title"><span class="num">02</span> Línea histórica de la Tecnología Educativa</h2>
+ <p class="lead">La secuencia resume hitos generales; las etapas se superponen y no desaparecen unas cuando surgen otras.</p>
+ <div class="timeline">
+  <article class="time"><div class="date">Impresos</div><h3>📖 Libros y láminas</h3><p>Difusión del conocimiento mediante textos, ilustraciones, mapas y guías. Aprendizaje principalmente lineal.</p></article>
+  <article class="time"><div class="date">Audiovisual</div><h3>📻 Radio, cine y TV</h3><p>Incorporación de sonido e imagen para ampliar la explicación y llegar a más estudiantes.</p></article>
+  <article class="time"><div class="date">Informática</div><h3>💻 Computadoras</h3><p>Programas educativos, práctica guiada, multimedia y primeros entornos digitales.</p></article>
+  <article class="time"><div class="date">Internet y Web</div><h3>🌐 Conectividad</h3><p>Recursos en línea, aulas virtuales, comunicación y acceso a información global.</p></article>
+  <article class="time"><div class="date">Web social e inteligente</div><h3>🤝 Web 2.0 y 3.0</h3><p>Creación colaborativa, datos conectados, servicios inteligentes e IA en escenarios educativos.</p></article>
+ </div>
+ <div class="flow"><span>Medios impresos</span><b class="arrow">→</b><span>Audiovisuales</span><b class="arrow">→</b><span>Computación</span><b class="arrow">→</b><span>Internet</span><b class="arrow">→</b><span>Web social e inteligente</span></div>
+ <p class="note">La evolución no es una sustitución total: un libro, una explicación presencial o un video siguen siendo útiles si responden al propósito didáctico.</p>
+</section>
+
+<section>
+ <h2 class="section-title"><span class="num">03</span> Progresión de la Web: 1.0 → 3.0</h2>
+ <p class="lead">La Web evoluciona desde la consulta de información hacia la interacción, la colaboración y servicios más inteligentes y conectados.</p>
+ <div class="webgrid">
+  <article class="card webcard"><div class="webhead w1"><h3>Web 1.0</h3><p>Leer · consultar · recibir</p></div><div class="webbody">
+   <h4>Rasgos</h4><p>Páginas mayormente estáticas, comunicación limitada y usuario principalmente lector.</p>
+   <h4>Uso didáctico</h4><p>Consultar enciclopedias digitales, leer documentos, observar materiales y descargar guías.</p>
+   <h4>Ventaja / desafío</h4><p>Acceso sencillo a contenidos / poca interacción y actualización limitada.</p>
+   <div class="example"><strong>Ejemplo:</strong> el estudiante consulta una página informativa y resume sus ideas principales.</div>
+  </div></article>
+  <article class="card webcard"><div class="webhead w2"><h3>Web 2.0</h3><p>Leer · escribir · compartir</p></div><div class="webbody">
+   <h4>Rasgos</h4><p>Participación, redes sociales, blogs, wikis, comentarios y producción colaborativa.</p>
+   <h4>Uso didáctico</h4><p>Aprendizaje cooperativo, proyectos, portafolios, debates y creación de contenidos.</p>
+   <h4>Ventaja / desafío</h4><p>Expresión y colaboración / desinformación, distracciones y huella digital.</p>
+   <div class="example"><strong>Ejemplo:</strong> equipos elaboran una wiki o un mural digital sobre seguridad informática.</div>
+  </div></article>
+  <article class="card webcard"><div class="webhead w3"><h3>Web 3.0</h3><p>Conectar · interpretar · personalizar</p></div><div class="webbody">
+   <h4>Rasgos</h4><p>Concepto en evolución: datos y servicios más interoperables, tecnologías semánticas, inteligencia artificial y, en algunos enfoques, descentralización.</p>
+   <h4>Uso didáctico</h4><p>Asistentes inteligentes, rutas adaptativas, búsqueda contextual, simulaciones y analítica del aprendizaje.</p>
+   <h4>Ventaja / desafío</h4><p>Personalización y nuevas posibilidades / privacidad, sesgos, dependencia y brecha digital.</p>
+   <div class="example"><strong>Ejemplo:</strong> usar un tutor de IA para practicar un tema y contrastar sus respuestas con fuentes confiables.</div>
+  </div></article>
+ </div>
+ <p class="note"><strong>Precisión conceptual:</strong> Web 3.0 no tiene una definición única y universal. En este organizador se utiliza como categoría amplia para describir una Web más inteligente, semántica y/o descentralizada; no debe confundirse automáticamente con IA generativa ni con una tecnología específica.</p>
+</section>
+
+<section>
+ <h2 class="section-title"><span class="num">04</span> Tecnologías y pedagogías contemporáneas</h2>
+ <p class="lead">La herramienta se selecciona después de definir qué aprenderán los estudiantes, cómo participarán y cómo se comprobará el aprendizaje.</p>
+ <div class="pedagogy">
+  <article class="card ped"><div class="symbol">🤖</div><h3>IA para aprender</h3><p><strong>Conexión:</strong> aprendizaje basado en proyectos, tutoría y retroalimentación formativa.</p><p><strong>Aplicación:</strong> generar preguntas de práctica, explicar un concepto con distintos ejemplos o apoyar la planificación docente.</p><p><strong>Cuidado:</strong> verificar información, reconocer errores y sesgos, proteger datos y declarar el uso de IA.</p><div class="example">La IA acompaña; el estudiante razona y el docente orienta y valida.</div></article>
+  <article class="card ped"><div class="symbol">♿</div><h3>Aprendizaje inclusivo · DUA</h3><p><strong>Conexión:</strong> Diseño Universal para el Aprendizaje, accesibilidad y diferenciación.</p><p><strong>Aplicación:</strong> ofrecer textos, audio, subtítulos, imágenes, lectores de pantalla y distintas formas de demostrar lo aprendido.</p><p><strong>Cuidado:</strong> diseñar desde el inicio para reducir barreras; no asumir que todos tienen el mismo dispositivo o conectividad.</p><div class="example">Un mismo objetivo puede demostrarse con una infografía, audio o explicación oral.</div></article>
+  <article class="card ped"><div class="symbol">🛡️</div><h3>Ética y ciudadanía digital</h3><p><strong>Conexión:</strong> aprendizaje crítico, alfabetización mediática y convivencia digital.</p><p><strong>Aplicación:</strong> analizar noticias, citar fuentes, respetar derechos de autor y crear acuerdos de uso responsable.</p><p><strong>Cuidado:</strong> privacidad, consentimiento, ciberseguridad, bienestar, sesgos y transparencia.</p><div class="example">Antes de compartir una publicación, verificar autoría, fecha y evidencia.</div></article>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title"><span class="num">05</span> Comparación crítica: oportunidades y desafíos</h2>
+ <div class="procon">
+  <article class="card pros"><h3>✅ Ventajas educativas</h3><ul><li>Amplía el acceso a recursos y experiencias.</li><li>Favorece colaboración, creatividad y participación.</li><li>Permite retroalimentación y apoyos diferenciados.</li><li>Desarrolla competencias digitales y pensamiento crítico.</li><li>Facilita experiencias que serían difíciles de realizar solo con recursos físicos.</li></ul></article>
+  <article class="card cons"><h3>⚠️ Desafíos que requieren atención</h3><ul><li>Brecha de conectividad, dispositivos y competencias digitales.</li><li>Privacidad, seguridad y uso de datos personales.</li><li>Desinformación, plagio y dependencia tecnológica.</li><li>Sesgos algorítmicos y barreras de accesibilidad.</li><li>Costos, sostenibilidad y falta de evidencia sobre algunas herramientas.</li></ul></article>
+ </div>
+ <div class="callout"><strong>Criterio para decidir:</strong> preguntar si la tecnología es apropiada para el objetivo, equitativa para el grupo, basada en evidencia y sostenible. Debe complementar —no reemplazar automáticamente— la interacción humana y la mediación docente (UNESCO, 2023).</div>
+</section>
+
+<section>
+ <div class="question"><h2>💡 Reflexión final</h2><p>La Tecnología Educativa no se define por la novedad del dispositivo, sino por la intención pedagógica y el impacto en las personas. Una práctica innovadora combina objetivos claros, participación activa, inclusión, pensamiento crítico y responsabilidad ética. La pregunta central no es «¿qué tecnología podemos usar?», sino «¿qué aprendizaje queremos lograr y qué herramienta puede ayudar sin dejar a nadie atrás?»</p></div>
+</section>
+
+<section>
+ <h2 class="section-title"><span class="num">06</span> Referencias bibliográficas · APA 7</h2>
+ <div class="card refs">
+  <ol>
+   <li>CAST. (2024). <em>Universal design for learning guidelines version 3.0</em>. https://udlguidelines.cast.org/</li>
+   <li>Miao, F., &amp; Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000386693</li>
+   <li>Organisation for Economic Co-operation and Development. (2021). <em>OECD digital education outlook 2021: Pushing the frontiers with artificial intelligence, blockchain and robots</em>. OECD Publishing. https://doi.org/10.1787/589b283f-en</li>
+   <li>UNESCO. (2023). <em>Global education monitoring report 2023: Technology in education—A tool on whose terms?</em>. https://www.unesco.org/gem-report/en/publication/technology</li>
+  </ol>
+  <p class="note">Las referencias seleccionadas corresponden al período 2021–2024 y sustentan la reflexión contemporánea sobre IA, inclusión, DUA y uso crítico de tecnologías. La línea histórica y la síntesis de Web 1.0–3.0 se presentan como organizadores conceptuales para fines didácticos; las categorías Web 1.0, 2.0 y 3.0 son modelos explicativos generales.</p>
+ </div>
+</section>
+<footer>Organizador gráfico digital · Tecnología Educativa · Actualización bibliográfica 2020–2026</footer>
+</main>
+</body>
+</html>
